@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrick Wampé — Forward Deployed Engineer, Expert Data et IA, Développeur Full-Stack</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        synapse: {
+                            50: '#F5F3FF',
+                            100: '#EDE9FE',
+                            200: '#DDD6FE',
+                            500: '#8B5CF6',
+                            600: '#7C3AED',
+                            700: '#5E28CB',
+                            800: '#4C1D95',
+                            900: '#1E1B4B',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1E293B;
+            background-color: #F8FAFC;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 1.85rem;
+            padding-bottom: 1.35rem;
+            break-inside: avoid;
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0.25rem;
+            top: 0.35rem;
+            width: 0.8rem;
+            height: 0.8rem;
+            border-radius: 9999px;
+            background-color: #5E28CB;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 0 2px #DDD6FE;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 0.6rem;
+            top: 1.3rem;
+            bottom: 0;
+            width: 2px;
+            background-color: #E2E8F0;
+        }
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        .avoid-break {
+            break-inside: avoid;
+        }
+        @page {
+            size: A4;
+            margin: 8mm;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                font-size: 11px !important;
+            }
+            .page-shell {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                border-radius: 0 !important;
+            }
+            header {
+                padding: 1.5rem 2rem !important;
+            }
+            main {
+                padding: 1.5rem 2rem !important;
+                gap: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-synapse-100 selection:text-synapse-800">
+
+    <!-- Top Navigation Bar -->
+    <nav class="no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="https://www.synapselearners.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
+                <img id="nav-logo" src="images/logo-synapse-learners.png" alt="Logo Synapse Learners" class="h-9 w-9 rounded-lg object-contain bg-white p-0.5 border border-slate-200 shadow-xs transition-transform duration-200 group-hover:scale-105">
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-sm sm:text-base text-slate-900 leading-tight">Patrick Wampé</span>
+                    <span class="text-xs text-synapse-700 font-medium">synapselearners.com</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="btn-download-pdf" onclick="downloadCleanPDF()" type="button"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-synapse-700 text-white hover:bg-synapse-800 transition-colors shadow-xs cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                    </svg>
+                    <span data-i18n="nav_pdf">Télécharger PDF</span>
+                </button>
+
+                <button onclick="window.print()" type="button"
+                        class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+                        data-i18n="nav_print">
+                    Imprimer
+                </button>
+
+                <!-- Language Switcher FR / EN -->
+                <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Language switcher">
+                    <button id="btn-fr" onclick="setLanguage('fr')" type="button"
+                            class="px-2.5 py-1 rounded-md text-xs font-bold transition-all bg-synapse-700 text-white shadow-xs cursor-pointer">
+                        FR
+                    </button>
+                    <button id="btn-en" onclick="setLanguage('en')" type="button"
+                            class="px-2.5 py-1 rounded-md text-xs font-bold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+                        EN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main CV Container -->
+    <div id="cv-document" class="page-shell max-w-6xl mx-auto my-0 sm:my-8 bg-white sm:rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+
+        <!-- Hero Header -->
+        <header class="relative bg-gradient-to-br from-slate-900 via-synapse-900 to-slate-900 text-white px-6 py-10 sm:px-12 sm:py-11">
+            <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#A78BFA 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+            <div class="relative flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+                <!-- Identity -->
+                <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-6">
+                    <div class="flex-shrink-0">
+                        <img id="profile-photo"
+                             class="h-32 w-32 sm:h-36 sm:w-36 rounded-2xl border-4 border-synapse-500/80 object-cover object-top shadow-2xl transition-transform duration-300 hover:scale-105 bg-slate-800"
+                             src="images/Patrick photo.jpeg"
+                             alt="Patrick Wampé">
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                            Patrick WAMPÉ
+                        </h1>
+
+                        <h2 class="text-base sm:text-xl font-semibold text-synapse-200 leading-snug" data-i18n="hero_subtitle">
+                            Forward Deployed Engineer | Expert Data et IA | Développeur Full-Stack
+                        </h2>
+
+                        <p class="text-sm text-slate-300 max-w-2xl leading-relaxed" data-i18n="hero_tagline">
+                            Conception et déploiement d'applications IA et Full-Stack en production, conseil CTO et formation supérieure en Data Science, développement et intelligence artificielle.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Card -->
+                <div class="w-full lg:w-auto bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4 sm:p-5 text-xs sm:text-sm space-y-2 flex-shrink-0">
+                    <a href="https://www.synapselearners.com" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center gap-2.5 text-gold-400 hover:text-gold-300 font-semibold transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4 flex-shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                        </svg>
+                        <span>www.synapselearners.com</span>
+                    </a>
+
+                    <a href="mailto:wampepatrick@gmail.com"
+                       class="flex items-center gap-2.5 text-slate-200 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4 text-synapse-300 flex-shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.625a2.25 2.25 0 01-2.76 0l-7.5-4.625A2.25 2.25 0 012.25 6.993V6.75" />
+                        </svg>
+                        <span>wampepatrick@gmail.com</span>
+                    </a>
+
+                    <a href="tel:+33768100947" class="flex items-center gap-2.5 text-slate-200 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4 text-synapse-300 flex-shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.827-.6-5.207-2.98-5.808-5.807l1.293-.97c.362-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z" />
+                        </svg>
+                        <span><strong class="text-synapse-300 font-semibold">FR :</strong> +33 07 68 10 09 47</span>
+                    </a>
+
+                    <a href="tel:+23059298958" class="flex items-center gap-2.5 text-slate-200 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4 text-synapse-300 flex-shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.827-.6-5.207-2.98-5.808-5.807l1.293-.97c.362-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z" />
+                        </svg>
+                        <span><strong class="text-synapse-300 font-semibold">MU :</strong> +230 59298958</span>
+                    </a>
+
+                    <a href="tel:+971585248235" class="flex items-center gap-2.5 text-slate-200 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4 text-synapse-300 flex-shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.827-.6-5.207-2.98-5.808-5.807l1.293-.97c.362-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z" />
+                        </svg>
+                        <span><strong class="text-synapse-300 font-semibold" data-i18n="phone_uae_label">EAU :</strong> +971 58 524 8235</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/patrick-wamp%C3%A9-125a4991" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center gap-2.5 text-slate-200 hover:text-white transition-colors">
+                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 text-synapse-300 flex-shrink-0">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                        <span>linkedin.com/in/patrick-wampé</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Key Metrics Strip -->
+            <div class="relative mt-8 pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="bg-white/5 rounded-xl px-4 py-3 border border-white/10">
+                    <div class="text-2xl font-extrabold text-gold-400 font-display">+10 ans</div>
+                    <div class="text-xs text-slate-300 mt-0.5" data-i18n="stat_exp">D'expérience Tech, Data et IA</div>
+                </div>
+                <div class="bg-white/5 rounded-xl px-4 py-3 border border-white/10">
+                    <div class="text-2xl font-extrabold text-white font-display">+1 200</div>
+                    <div class="text-xs text-slate-300 mt-0.5" data-i18n="stat_trained">Étudiants et pros formés</div>
+                </div>
+                <div class="bg-white/5 rounded-xl px-4 py-3 border border-white/10">
+                    <div class="text-2xl font-extrabold text-white font-display">CTO · IA</div>
+                    <div class="text-xs text-slate-300 mt-0.5" data-i18n="stat_cto">Architecture logicielle et SaaS</div>
+                </div>
+                <div class="bg-white/5 rounded-xl px-4 py-3 border border-white/10">
+                    <div class="text-2xl font-extrabold text-synapse-300 font-display">Éditions ENI</div>
+                    <div class="text-xs text-slate-300 mt-0.5" data-i18n="stat_author">Auteur Machine et Deep Learning</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+            <!-- Left / Center Column (2/3) -->
+            <div class="lg:col-span-2 space-y-11">
+
+                <!-- Profil Section -->
+                <section class="avoid-break">
+                    <div class="flex items-center gap-3 border-b-2 border-synapse-100 pb-2.5 mb-5">
+                        <span class="w-2.5 h-6 rounded-full bg-synapse-700"></span>
+                        <h3 class="text-2xl font-bold text-slate-900" data-i18n="sec_profile">Profil</h3>
+                    </div>
+
+                    <p class="text-base text-slate-700 leading-relaxed mb-4" data-i18n="profile_intro">
+                        <strong>Forward Deployed Engineer, Expert Data et IA, et Développeur Full-Stack</strong> avec plus de 10 ans d'expérience, j'évolue sur un profil hybride complet à la croisée de l'ingénierie produit, de l'intelligence artificielle et de la pédagogie :
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="text-xs font-bold uppercase tracking-wider text-synapse-700 mb-1" data-i18n="pillar1_tag">01 · Ingénierie Produit</div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1.5" data-i18n="pillar1_title">Forward Deployed Engineer et Full-Stack</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="pillar1_desc">
+                                Conception, intégration et déploiement rapide de logiciels métiers, d'applications web et de solutions IA en production.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="text-xs font-bold uppercase tracking-wider text-synapse-700 mb-1" data-i18n="pillar2_tag">02 · Conseil et IA</div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1.5" data-i18n="pillar2_title">CTO, Data Scientist et Consultant IA</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="pillar2_desc">
+                                Direction technique, architecture logicielle, modélisation Machine Learning, agents IA autonomes et pipelines d'automatisation.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="text-xs font-bold uppercase tracking-wider text-synapse-700 mb-1" data-i18n="pillar3_tag">03 · Transmission</div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1.5" data-i18n="pillar3_title">Formateur, Conférencier et Auteur</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="pillar3_desc">
+                                Interventions en grandes écoles, universités et entreprises, ouvrages techniques (Éditions ENI) et plateforme Synapse Learners.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="profile_outro">
+                        Cette alliance entre terrain opérationnel et exigence pédagogique me permet de maîtriser aussi bien la théorie que la mise en production au plus haut niveau.
+                    </p>
+                </section>
+
+                <!-- Activités Actuelles (Kovalli CTO + Synapse Learners) -->
+                <section>
+                    <div class="flex items-center gap-3 border-b-2 border-synapse-100 pb-2.5 mb-5">
+                        <span class="w-2.5 h-6 rounded-full bg-synapse-700"></span>
+                        <h3 class="text-2xl font-bold text-slate-900" data-i18n="sec_current">Activités Actuelles</h3>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- Card 1: CTO Kovalli -->
+                        <div class="avoid-break bg-slate-50 p-6 rounded-2xl shadow-sm border-2 border-slate-200 transition-all duration-300 hover:shadow-md hover:border-synapse-300">
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                                <div>
+                                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-synapse-100 text-synapse-800 text-xs font-bold mb-1.5" data-i18n="kovalli_tag">
+                                        Direction Technique et Développement Logiciel · France
+                                    </div>
+                                    <h4 class="font-extrabold text-slate-900 text-xl" data-i18n="kovalli_role">
+                                        Chief Technology Officer (CTO) — Kovalli
+                                    </h4>
+                                    <p class="text-sm font-semibold text-synapse-700 mt-0.5" data-i18n="kovalli_dates">
+                                        Mars 2026 - Aujourd'hui · France (Remote)
+                                    </p>
+                                </div>
+
+                                <a href="https://kovalli.net/" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-synapse-700 transition-colors shadow-xs flex-shrink-0">
+                                    <span>kovalli.net →</span>
+                                </a>
+                            </div>
+
+                            <p class="text-sm text-slate-700 mt-3.5 leading-relaxed" data-i18n="kovalli_desc">
+                                Pilotage technique et développement de l'écosystème logiciel de Kovalli en France :
+                            </p>
+
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2 bg-white p-2.5 rounded-lg border border-slate-200/80">
+                                    <span class="text-synapse-700 font-bold">✓</span>
+                                    <span data-i18n="kovalli_b1"><strong>Création de logiciels et d'outils</strong> : conception et développement Full-Stack des applications métiers et outils internes.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-white p-2.5 rounded-lg border border-slate-200/80">
+                                    <span class="text-synapse-700 font-bold">✓</span>
+                                    <span data-i18n="kovalli_b2"><strong>Conseil et architecture</strong> : choix technologiques, intégration de briques IA et alignement produit.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-white p-2.5 rounded-lg border border-slate-200/80">
+                                    <span class="text-synapse-700 font-bold">✓</span>
+                                    <span data-i18n="kovalli_b3"><strong>Amélioration continue</strong> : optimisation des performances, fiabilisation et évolution des fonctionnalités.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-white p-2.5 rounded-lg border border-slate-200/80">
+                                    <span class="text-synapse-700 font-bold">✓</span>
+                                    <span data-i18n="kovalli_b4"><strong>Supervision technique</strong> : encadrement des développements, revue de code et qualité de livraison.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Card 2: Synapse Learners -->
+                        <div class="avoid-break bg-gradient-to-br from-synapse-50 via-white to-indigo-50/50 p-6 rounded-2xl shadow-sm border-2 border-synapse-200 transition-all duration-300 hover:shadow-md">
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-synapse-200/70">
+                                <div class="flex items-center gap-4">
+                                    <img id="card-logo"
+                                         src="images/logo-synapse-learners.png"
+                                         alt="Synapse Learners"
+                                         class="h-14 w-14 rounded-xl bg-white p-1.5 border border-synapse-200 shadow-xs object-contain flex-shrink-0">
+                                    <div>
+                                        <h4 class="font-extrabold text-slate-900 text-xl" data-i18n="synapse_role">
+                                            Fondateur — Synapse Learners
+                                        </h4>
+                                        <p class="text-sm font-semibold text-synapse-700 mt-0.5" data-i18n="synapse_dates">
+                                            Novembre 2024 - Aujourd'hui
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <a href="https://www.synapselearners.com" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-synapse-700 text-white hover:bg-synapse-800 transition-colors shadow-xs flex-shrink-0"
+                                   data-i18n="synapse_visit">
+                                    synapselearners.com →
+                                </a>
+                            </div>
+
+                            <p class="text-slate-800 italic mt-3.5 font-semibold text-sm" data-i18n="synapse_quote">
+                                « La persévérance c'est toi, l'accompagnement c'est nous. »
+                            </p>
+
+                            <p class="text-sm text-slate-700 mt-2 leading-relaxed" data-i18n="synapse_desc">
+                                Plateforme d'apprentissage et d'accompagnement conçue pour former des profils opérationnels en Tech, Data et IA, et fournir des parcours interactifs clés en main aux écoles, universités et entreprises :
+                            </p>
+
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2 bg-white/90 p-2.5 rounded-lg border border-synapse-100">
+                                    <span class="text-synapse-700 font-bold">✓</span>
+                                    <span data-i18n="synapse_b1"><strong>Méthode V.E.L.M.</strong> : Voir, Écouter, Lire et Manipuler à travers 37 cours et 19 parcours métiers.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-white/90 p-2.5 rounded-lg border border-synapse-100">
+                                    <span class="text-synapse-700 font-bold">✓</span>
+                                    <span data-i18n="synapse_b2"><strong>Ateliers sans installation</strong> : environnements de code intégrés dans le navigateur et projets concrets.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-white/90 p-2.5 rounded-lg border border-synapse-100">
+                                    <span class="text-synapse-700 font-bold">✓</span>
+                                    <span data-i18n="synapse_b3"><strong>Espace Écoles et Entreprises</strong> : suivi de promotions, ateliers pratiques IA et mentorat.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-white/90 p-2.5 rounded-lg border border-synapse-100">
+                                    <span class="text-synapse-700 font-bold">✓</span>
+                                    <span data-i18n="synapse_b4"><strong>Vulgarisation Tech et IA</strong> : contenus pédagogiques sur YouTube, Instagram, TikTok et LinkedIn.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Publications, Cours Officiels & Interventions -->
+                <section class="avoid-break">
+                    <div class="flex items-center gap-3 border-b-2 border-synapse-100 pb-2.5 mb-5">
+                        <span class="w-2.5 h-6 rounded-full bg-synapse-700"></span>
+                        <h3 class="text-2xl font-bold text-slate-900" data-i18n="sec_publications">Publications, Cours et Interventions</h3>
+                    </div>
+
+                    <!-- Featured Book Card -->
+                    <div class="bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs mb-4 transition-all duration-300 hover:shadow-md">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                            <div class="flex-shrink-0">
+                                <img id="book-cover"
+                                     src="images/livre-machine-learning-eni.webp"
+                                     alt="Livre Machine Learning et Deep Learning - Patrick Wampé - Éditions ENI"
+                                     class="w-32 sm:w-36 rounded-lg shadow-lg border border-slate-300 transition-transform duration-300 hover:scale-105 bg-white">
+                            </div>
+
+                            <div class="space-y-2 text-center sm:text-left">
+                                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-xs font-bold" data-i18n="book_badge">
+                                    Ouvrage publié · Éditions ENI
+                                </div>
+                                <h4 class="font-extrabold text-slate-900 text-lg leading-snug" data-i18n="book_title">
+                                    Machine Learning et Deep Learning — Des bases à la conception avancée d'algorithmes
+                                </h4>
+                                <p class="text-xs font-semibold text-slate-500" data-i18n="book_meta">
+                                    Collection Ressources Informatiques · Exemples en Python et en JavaScript · Éditions ENI
+                                </p>
+                                <p class="text-sm text-slate-700 leading-relaxed pt-1" data-i18n="book_desc">
+                                    Ouvrage technique de référence couvrant les fondements mathématiques, la préparation des données, les algorithmes de Machine Learning supervisé et non supervisé ainsi que les architectures de Deep Learning mises en pratique en Python et JavaScript.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cours Officiels & Interventions -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                            <div class="text-xs font-bold uppercase tracking-wider text-synapse-700 mb-1.5" data-i18n="oc_tag">
+                                Cours Officiels OpenClassrooms
+                            </div>
+                            <ul class="space-y-1.5 text-xs text-slate-700 font-medium">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-synapse-600"></span>
+                                    <span data-i18n="oc_c1">Débuggez un projet Python</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-synapse-600"></span>
+                                    <span data-i18n="oc_c2">Débutez avec le framework Django</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-synapse-600"></span>
+                                    <span data-i18n="oc_c3">Allez plus loin avec le framework Django</span>
+                                </li>
+                            </ul>
+                            <p class="text-xs text-slate-500 mt-2 italic" data-i18n="oc_sub">
+                                Conception de projets pour le parcours diplômant Développeur d'application Python et création du cursus Data Science de L'École Française.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                            <div class="text-xs font-bold uppercase tracking-wider text-synapse-700 mb-1.5" data-i18n="talks_tag">
+                                Interventions et Conférences
+                            </div>
+                            <ul class="space-y-1.5 text-xs text-slate-700">
+                                <li data-i18n="talk_1"><strong>La data analyse en 3 minutes</strong> — Wild Code School</li>
+                                <li data-i18n="talk_2"><strong>Présentation du livre Machine Learning et Deep Learning</strong> — Éditions ENI</li>
+                                <li data-i18n="talk_3"><strong>Mentor en développement et data</strong> — OpenClassrooms</li>
+                                <li data-i18n="talk_4"><strong>Visite et intervention à l'école WebTech</strong> — Développeur Libre</li>
+                                <li data-i18n="talk_5"><strong>Learning Hours IA et Informatique Quantique</strong> — France Digitale</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Expériences Professionnelles (Closes en Novembre 2026) -->
+                <section>
+                    <div class="flex items-center gap-3 border-b-2 border-synapse-100 pb-2.5 mb-6">
+                        <span class="w-2.5 h-6 rounded-full bg-synapse-700"></span>
+                        <h3 class="text-2xl font-bold text-slate-900" data-i18n="sec_exp">Expériences Professionnelles</h3>
+                    </div>
+
+                    <!-- Sous-section Pédagogie -->
+                    <div class="mb-9">
+                        <h4 class="text-lg font-bold text-synapse-800 mb-5 flex items-center gap-2" data-i18n="exp_teach_header">
+                            Expertise Pédagogique et Formation Supérieure (2018 - Nov. 2026)
+                        </h4>
+
+                        <div class="space-y-4">
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t1_title">
+                                    Professeur en IA pour la cybersécurité
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t1_meta">
+                                    EFREI - Grande école du numérique (Juil. 2024 - Nov. 2026)
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-slate-700 mt-1 ml-2">
+                                    <li data-i18n="exp_t1_b1">Formation des élèves de Mastère Cybersécurité et IA, Mastère Cybersécurité et Management et Bachelor.</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t2_title">
+                                    Formateur Data Science et IA
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t2_meta">
+                                    Wild Code School (Juin 2023 - Nov. 2026)
+                                </p>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t3_title">
+                                    Mentor et Auteur de Cours et Projets
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t3_meta">
+                                    OpenClassrooms (Oct. 2018 - Nov. 2026)
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-slate-700 mt-1 ml-2 space-y-0.5">
+                                    <li data-i18n="exp_t3_b1">Auteur des cours : <em>Débuggez un projet Python</em>, <em>Débutez avec le framework Django</em>, <em>Allez plus loin avec le framework Django</em>.</li>
+                                    <li data-i18n="exp_t3_b2">Accompagnement individuel et jurys de soutenance sur les parcours Data Analyst, Data Scientist et Développeur Python.</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t4_title">
+                                    Formateur en développement et IA
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t4_meta">
+                                    Simplon.co / École IA Microsoft (Mars 2022 - Févr. 2025)
+                                </p>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t5_title">
+                                    Auteur de Formation
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t5_meta">
+                                    L'École Française (Juil. 2021 - Nov. 2024)
+                                </p>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t6_title">
+                                    Formateur Data Science et IA
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t6_meta">
+                                    Social Builder (Mai 2022 - Sept. 2024)
+                                </p>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t7_title">
+                                    Professeur en IA (Anglais) — « AI for Business »
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t7_meta">
+                                    emlyon business school (Sept. 2022 - Mars 2023)
+                                </p>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t8_title">
+                                    Responsable de filière informatique
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t8_meta">
+                                    WebTech Institute (Déc. 2018 - Juil. 2022)
+                                </p>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t9_title">
+                                    Professeur Informatique (Web, Data, IA)
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t9_meta">
+                                    Webforce3 (2021 - Juil. 2022)
+                                </p>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t10_title">
+                                    Professeur en IA (Anglais) — « Vision et Image Processing »
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t10_meta">
+                                    EPITA (Oct. 2020 - Mai 2021)
+                                </p>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t11_title">
+                                    Coordinateur et Formateur Data Science
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t11_meta">
+                                    Wild Code School (Août 2018 - Juin 2020)
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-slate-700 mt-1 ml-2 space-y-0.5">
+                                    <li data-i18n="exp_t11_b1">Ingénierie pédagogique : conception complète du cursus diplômant Data Analyst et Data Scientist.</li>
+                                    <li data-i18n="exp_t11_b2">Management de l'équipe des formateurs Data.</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t12_title">
+                                    Conférencier spécialisé sur l'IA
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t12_meta">
+                                    France Digitale (Avr. 2020 - Mai 2020)
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-slate-700 mt-1 ml-2">
+                                    <li data-i18n="exp_t12_b1">Learning Hours : Fondamentaux sur l'IA et Initiation à l'informatique quantique.</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_t13_title">
+                                    Formateur Python
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_t13_meta">
+                                    École IPSSI (Déc. 2018)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sous-section Ingénierie -->
+                    <div>
+                        <h4 class="text-lg font-bold text-synapse-800 mb-5 flex items-center gap-2" data-i18n="exp_eng_header">
+                            Ingénierie, Data Science et Développement (2013 - Nov. 2026)
+                        </h4>
+
+                        <div class="space-y-4">
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_e0_title">
+                                    Forward Deployed Engineer, Data Scientist et Développeur Full-Stack (Freelance)
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_e0_meta">
+                                    Missions Conseil et Produit (Déc. 2017 - Nov. 2026)
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-slate-700 mt-1 ml-2">
+                                    <li data-i18n="exp_e0_b1">Déploiement de solutions IA, pipelines Data, automatisations n8n et applications web et mobiles sur mesure pour grands comptes et PME (dont American Express).</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_e1_title">
+                                    Data Scientist et Développeur Full-Stack
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_e1_meta">
+                                    WIZARD INTERACT DOM (Mars 2020 - Août 2023)
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-slate-700 mt-1 ml-2">
+                                    <li data-i18n="exp_e1_b1">Stack : Vue.js, Python (Django) et modélisation prédictive.</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_e2_title">
+                                    Directeur technique (CTO)
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_e2_meta">
+                                    Dioka (Janv. 2020 - Avr. 2020)
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-slate-700 mt-1 ml-2">
+                                    <li data-i18n="exp_e2_b1">Management d'équipe technique et Lead Développeur (ReactJS, NodeJS, MySQL).</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_e3_title">
+                                    Développeur Full-Stack JS Agile
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_e3_meta">
+                                    Capgemini (Sept. 2016 - Nov. 2017)
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-slate-700 mt-1 ml-2 space-y-0.5">
+                                    <li data-i18n="exp_e3_b1">Application web de Data visualisation (D3.js, NodeJS).</li>
+                                    <li data-i18n="exp_e3_b2">Développement sur la stack MEAN (MongoDB, ExpressJS, AngularJS, NodeJS).</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_e4_title">
+                                    Chef de Projet Junior Java et J2EE
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_e4_meta">
+                                    Trimane (Janv. 2015 - Déc. 2015)
+                                </p>
+                            </div>
+
+                            <div class="timeline-item group">
+                                <h5 class="font-bold text-slate-900 group-hover:text-synapse-700 transition-colors" data-i18n="exp_e5_title">
+                                    Data Analyst
+                                </h5>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="exp_e5_meta">
+                                    Geodis (Janv. 2013 - Juil. 2014)
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-slate-700 mt-1 ml-2">
+                                    <li data-i18n="exp_e5_b1">Data cleaning de bases comptables (TAAO via ACL) et paramétrage ERP.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Sidebar (1/3) -->
+            <aside class="lg:col-span-1 space-y-8">
+
+                <!-- Compétences Clés -->
+                <section class="avoid-break bg-slate-50 p-6 rounded-2xl border border-slate-200/80">
+                    <div class="flex items-center gap-2.5 border-b-2 border-synapse-100 pb-2.5 mb-5">
+                        <span class="w-2 h-5 rounded-full bg-synapse-700"></span>
+                        <h3 class="text-xl font-bold text-slate-900" data-i18n="sec_skills">Compétences Clés</h3>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="skill_ai">Data Science et IA</h4>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-synapse-100 text-synapse-800 text-xs font-semibold px-2.5 py-1 rounded-md">NumPy</span>
+                                <span class="bg-synapse-100 text-synapse-800 text-xs font-semibold px-2.5 py-1 rounded-md">Pandas / Polars</span>
+                                <span class="bg-synapse-100 text-synapse-800 text-xs font-semibold px-2.5 py-1 rounded-md">Scikit-learn</span>
+                                <span class="bg-synapse-100 text-synapse-800 text-xs font-semibold px-2.5 py-1 rounded-md">PyTorch</span>
+                                <span class="bg-synapse-100 text-synapse-800 text-xs font-semibold px-2.5 py-1 rounded-md">Keras / TensorFlow</span>
+                                <span class="bg-synapse-100 text-synapse-800 text-xs font-semibold px-2.5 py-1 rounded-md">Agents IA et LLM</span>
+                                <span class="bg-synapse-100 text-synapse-800 text-xs font-semibold px-2.5 py-1 rounded-md">OpenCV</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="skill_web">Web, API et Automatisation</h4>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-slate-200/80 text-slate-800 text-xs font-semibold px-2.5 py-1 rounded-md">Python (Expert)</span>
+                                <span class="bg-slate-200/80 text-slate-800 text-xs font-semibold px-2.5 py-1 rounded-md">JavaScript / TypeScript</span>
+                                <span class="bg-slate-200/80 text-slate-800 text-xs font-semibold px-2.5 py-1 rounded-md">FastAPI / Django / Flask</span>
+                                <span class="bg-slate-200/80 text-slate-800 text-xs font-semibold px-2.5 py-1 rounded-md">React / Vue.js / NodeJS</span>
+                                <span class="bg-slate-200/80 text-slate-800 text-xs font-semibold px-2.5 py-1 rounded-md">n8n</span>
+                                <span class="bg-slate-200/80 text-slate-800 text-xs font-semibold px-2.5 py-1 rounded-md">HTML / CSS / Tailwind</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="skill_bigdata">Big Data et Bases de données</h4>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-1 rounded-md">SQL / DuckDB / MySQL</span>
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-1 rounded-md">MongoDB</span>
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-1 rounded-md">Spark / Hadoop</span>
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-1 rounded-md">Kafka</span>
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-1 rounded-md">Elasticsearch</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="skill_viz">Datavisualisation et Cloud</h4>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-1 rounded-md">Power BI</span>
+                                <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-1 rounded-md">Tableau</span>
+                                <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-1 rounded-md">D3.js / Plotly</span>
+                                <span class="bg-amber-100 text-amber-900 text-xs font-semibold px-2.5 py-1 rounded-md">AWS</span>
+                                <span class="bg-amber-100 text-amber-900 text-xs font-semibold px-2.5 py-1 rounded-md">Azure</span>
+                                <span class="bg-amber-100 text-amber-900 text-xs font-semibold px-2.5 py-1 rounded-md">GCP</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Formation -->
+                <section class="avoid-break bg-slate-50 p-6 rounded-2xl border border-slate-200/80">
+                    <div class="flex items-center gap-2.5 border-b-2 border-synapse-100 pb-2.5 mb-5">
+                        <span class="w-2 h-5 rounded-full bg-synapse-700"></span>
+                        <h3 class="text-xl font-bold text-slate-900" data-i18n="sec_edu">Formation</h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="pl-3.5 border-l-2 border-synapse-600">
+                            <p class="font-bold text-sm text-slate-900" data-i18n="edu1_title">Master's degree Data Scientist | Machine Learning Engineer</p>
+                            <p class="text-xs text-slate-500 mt-0.5">CentraleSupélec - OpenClassrooms (2025)</p>
+                        </div>
+
+                        <div class="pl-3.5 border-l-2 border-synapse-600">
+                            <p class="font-bold text-sm text-slate-900" data-i18n="edu2_title">Bachelor's degree Data Analyst | Statistics</p>
+                            <p class="text-xs text-slate-500 mt-0.5">ENSAE Paris - OpenClassrooms (2022)</p>
+                        </div>
+
+                        <div class="pl-3.5 border-l-2 border-slate-300">
+                            <p class="font-bold text-sm text-slate-900" data-i18n="edu3_title">Expert en Ingénierie du Logiciel (Bac+4)</p>
+                            <p class="text-xs text-slate-500 mt-0.5">In’tech (2017)</p>
+                        </div>
+
+                        <div class="pl-3.5 border-l-2 border-slate-300">
+                            <p class="font-bold text-sm text-slate-900" data-i18n="edu4_title">Développeur informatique (Bac+3)</p>
+                            <p class="text-xs text-slate-500 mt-0.5">ETNA (2015)</p>
+                        </div>
+
+                        <div class="pl-3.5 border-l-2 border-slate-300">
+                            <p class="font-bold text-sm text-slate-900">BTS SIO (SLAM)</p>
+                            <p class="text-xs text-slate-500 mt-0.5">ITIC Paris (2014)</p>
+                        </div>
+
+                        <div class="pl-3.5 border-l-2 border-slate-300">
+                            <p class="font-bold text-sm text-slate-900" data-i18n="edu6_title">Baccalauréat Scientifique</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Lycée Marcel Sembat, Rouen</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Langues et Intérêts -->
+                <section class="avoid-break bg-slate-50 p-6 rounded-2xl border border-slate-200/80">
+                    <div class="flex items-center gap-2.5 border-b-2 border-synapse-100 pb-2.5 mb-5">
+                        <span class="w-2 h-5 rounded-full bg-synapse-700"></span>
+                        <h3 class="text-xl font-bold text-slate-900" data-i18n="sec_lang_int">Langues et Intérêts</h3>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="sub_languages">Langues</h4>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li class="flex justify-between" data-i18n="lang_fr"><strong>Français</strong><span class="text-slate-500">Langue natale</span></li>
+                                <li class="flex justify-between" data-i18n="lang_en"><strong>Anglais</strong><span class="text-slate-500">Professionnel complet</span></li>
+                                <li class="flex justify-between" data-i18n="lang_ln"><strong>Lingala</strong><span class="text-slate-500">Bilingue</span></li>
+                                <li class="flex justify-between" data-i18n="lang_es"><strong>Espagnol</strong><span class="text-slate-500">Notions</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="sub_interests">Centres d’intérêts</h4>
+                            <p class="text-slate-700" data-i18n="interests_list">Philosophie, Psychologie, Art oratoire, Création pédagogique</p>
+                        </div>
+                    </div>
+                </section>
+
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-50 px-6 py-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <img id="footer-logo" src="images/logo-synapse-learners.png" alt="Synapse Learners" class="h-5 w-5 object-contain">
+                <span>Patrick Wampé — 2027 ©</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://kovalli.net/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-600 hover:text-synapse-700 hover:underline">
+                    kovalli.net
+                </a>
+                <span>·</span>
+                <a href="https://www.synapselearners.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-synapse-700 hover:underline">
+                    https://www.synapselearners.com
+                </a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const EMBEDDED_ASSETS = {
+            book: "data:image/webp;base64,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",
+            logo: "data:image/png;base64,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",
+            photo: "data:image/jpeg;base64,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"
+        };
+
+        document.getElementById('book-cover').onerror = function() {
+            this.onerror = null;
+            this.src = EMBEDDED_ASSETS.book;
+        };
+        ['nav-logo', 'card-logo', 'footer-logo'].forEach(function(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.onerror = function() {
+                    this.onerror = null;
+                    this.src = EMBEDDED_ASSETS.logo;
+                };
+            }
+        });
+        document.getElementById('profile-photo').onerror = function() {
+            this.onerror = null;
+            this.src = EMBEDDED_ASSETS.photo;
+        };
+
+        let currentLang = 'fr';
+
+        function downloadCleanPDF() {
+            const element = document.getElementById('cv-document');
+            if (typeof html2pdf === 'undefined') {
+                window.print();
+                return;
+            }
+            const filename = currentLang === 'fr'
+                ? 'CV-Patrick-Wampe-2027.pdf'
+                : 'Resume-Patrick-Wampe-2027.pdf';
+
+            const opt = {
+                margin:       [6, 6, 6, 6],
+                filename:     filename,
+                image:        { type: 'jpeg', quality: 0.96 },
+                html2canvas:  { scale: 2, useCORS: true, logging: false },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        const translations = {
+            fr: {
+                page_title: "Patrick Wampé — Forward Deployed Engineer, Expert Data et IA, Développeur Full-Stack",
+                nav_pdf: "Télécharger PDF",
+                nav_print: "Imprimer",
+                hero_subtitle: "Forward Deployed Engineer | Expert Data et IA | Développeur Full-Stack",
+                hero_tagline: "Conception et déploiement d'applications IA et Full-Stack en production, conseil CTO et formation supérieure en Data Science, développement et intelligence artificielle.",
+                badge_open_work: "Ouvert aux missions Conseil IA, Full-Stack et Interventions Écoles",
+                phone_uae_label: "EAU :",
+                stat_exp: "D'expérience Tech, Data et IA",
+                stat_trained: "Étudiants et pros formés",
+                stat_cto: "Architecture logicielle et SaaS",
+                stat_author: "Auteur Machine et Deep Learning",
+                sec_profile: "Profil",
+                profile_intro: "<strong>Forward Deployed Engineer, Expert Data et IA, et Développeur Full-Stack</strong> avec plus de 10 ans d'expérience, j'évolue sur un profil hybride complet à la croisée de l'ingénierie produit, de l'intelligence artificielle et de la pédagogie :",
+                pillar1_tag: "01 · Ingénierie Produit",
+                pillar1_title: "Forward Deployed Engineer et Full-Stack",
+                pillar1_desc: "Conception, intégration et déploiement rapide de logiciels métiers, d'applications web et de solutions IA en production.",
+                pillar2_tag: "02 · Conseil et IA",
+                pillar2_title: "CTO, Data Scientist et Consultant IA",
+                pillar2_desc: "Direction technique, architecture logicielle, modélisation Machine Learning, agents IA autonomes et pipelines d'automatisation.",
+                pillar3_tag: "03 · Transmission",
+                pillar3_title: "Formateur, Conférencier et Auteur",
+                pillar3_desc: "Interventions en grandes écoles, universités et entreprises, ouvrages techniques (Éditions ENI) et plateforme Synapse Learners.",
+                profile_outro: "Cette alliance entre terrain opérationnel et exigence pédagogique me permet de maîtriser aussi bien la théorie que la mise en production au plus haut niveau.",
+                sec_current: "Activités Actuelles",
+                kovalli_tag: "Direction Technique et Développement Logiciel · France",
+                kovalli_role: "Chief Technology Officer (CTO) — Kovalli",
+                kovalli_dates: "Mars 2026 - Aujourd'hui · France (Remote)",
+                kovalli_desc: "Pilotage technique et développement de l'écosystème logiciel de Kovalli en France :",
+                kovalli_b1: "<strong>Création de logiciels et d'outils</strong> : conception et développement Full-Stack des applications métiers et outils internes.",
+                kovalli_b2: "<strong>Conseil et architecture</strong> : choix technologiques, intégration de briques IA et alignement produit.",
+                kovalli_b3: "<strong>Amélioration continue</strong> : optimisation des performances, fiabilisation et évolution des fonctionnalités.",
+                kovalli_b4: "<strong>Supervision technique</strong> : encadrement des développements, revue de code et qualité de livraison.",
+                synapse_role: "Fondateur — Synapse Learners",
+                synapse_dates: "Novembre 2024 - Aujourd'hui",
+                synapse_visit: "synapselearners.com →",
+                synapse_quote: "« La persévérance c'est toi, l'accompagnement c'est nous. »",
+                synapse_desc: "Plateforme d'apprentissage et d'accompagnement conçue pour former des profils opérationnels en Tech, Data et IA, et fournir des parcours interactifs clés en main aux écoles, universités et entreprises :",
+                synapse_b1: "<strong>Méthode V.E.L.M.</strong> : Voir, Écouter, Lire et Manipuler à travers 37 cours et 19 parcours métiers.",
+                synapse_b2: "<strong>Ateliers sans installation</strong> : environnements de code intégrés dans le navigateur et projets concrets.",
+                synapse_b3: "<strong>Espace Écoles et Entreprises</strong> : suivi de promotions, ateliers pratiques IA et mentorat.",
+                synapse_b4: "<strong>Vulgarisation Tech et IA</strong> : contenus pédagogiques sur YouTube, Instagram, TikTok et LinkedIn.",
+                sec_publications: "Publications, Cours et Interventions",
+                book_badge: "Ouvrage publié · Éditions ENI",
+                book_title: "Machine Learning et Deep Learning — Des bases à la conception avancée d'algorithmes",
+                book_meta: "Collection Ressources Informatiques · Exemples en Python et en JavaScript · Éditions ENI",
+                book_desc: "Ouvrage technique de référence couvrant les fondements mathématiques, la préparation des données, les algorithmes de Machine Learning supervisé et non supervisé ainsi que les architectures de Deep Learning mises en pratique en Python et JavaScript.",
+                oc_tag: "Cours Officiels OpenClassrooms",
+                oc_c1: "Débuggez un projet Python",
+                oc_c2: "Débutez avec le framework Django",
+                oc_c3: "Allez plus loin avec le framework Django",
+                oc_sub: "Conception de projets pour le parcours diplômant Développeur d'application Python et création du cursus Data Science de L'École Française.",
+                talks_tag: "Interventions et Conférences",
+                talk_1: "<strong>La data analyse en 3 minutes</strong> — Wild Code School",
+                talk_2: "<strong>Présentation du livre Machine Learning et Deep Learning</strong> — Éditions ENI",
+                talk_3: "<strong>Mentor en développement et data</strong> — OpenClassrooms",
+                talk_4: "<strong>Visite et intervention à l'école WebTech</strong> — Développeur Libre",
+                talk_5: "<strong>Learning Hours IA et Informatique Quantique</strong> — France Digitale",
+                sec_exp: "Expériences Professionnelles",
+                exp_teach_header: "Expertise Pédagogique et Formation Supérieure (2018 - Nov. 2026)",
+                exp_t1_title: "Professeur en IA pour la cybersécurité",
+                exp_t1_meta: "EFREI - Grande école du numérique (Juil. 2024 - Nov. 2026)",
+                exp_t1_b1: "Formation des élèves de Mastère Cybersécurité et IA, Mastère Cybersécurité et Management et Bachelor.",
+                exp_t2_title: "Formateur Data Science et IA",
+                exp_t2_meta: "Wild Code School (Juin 2023 - Nov. 2026)",
+                exp_t3_title: "Mentor et Auteur de Cours et Projets",
+                exp_t3_meta: "OpenClassrooms (Oct. 2018 - Nov. 2026)",
+                exp_t3_b1: "Auteur des cours : <em>Débuggez un projet Python</em>, <em>Débutez avec le framework Django</em>, <em>Allez plus loin avec le framework Django</em>.",
+                exp_t3_b2: "Accompagnement individuel et jurys de soutenance sur les parcours Data Analyst, Data Scientist et Développeur Python.",
+                exp_t4_title: "Formateur en développement et IA",
+                exp_t4_meta: "Simplon.co / École IA Microsoft (Mars 2022 - Févr. 2025)",
+                exp_t5_title: "Auteur de Formation",
+                exp_t5_meta: "L'École Française (Juil. 2021 - Nov. 2024)",
+                exp_t6_title: "Formateur Data Science et IA",
+                exp_t6_meta: "Social Builder (Mai 2022 - Sept. 2024)",
+                exp_t7_title: "Professeur en IA (Anglais) — « AI for Business »",
+                exp_t7_meta: "emlyon business school (Sept. 2022 - Mars 2023)",
+                exp_t8_title: "Responsable de filière informatique",
+                exp_t8_meta: "WebTech Institute (Déc. 2018 - Juil. 2022)",
+                exp_t9_title: "Professeur Informatique (Web, Data, IA)",
+                exp_t9_meta: "Webforce3 (2021 - Juil. 2022)",
+                exp_t10_title: "Professeur en IA (Anglais) — « Vision et Image Processing »",
+                exp_t10_meta: "EPITA (Oct. 2020 - Mai 2021)",
+                exp_t11_title: "Coordinateur et Formateur Data Science",
+                exp_t11_meta: "Wild Code School (Août 2018 - Juin 2020)",
+                exp_t11_b1: "Ingénierie pédagogique : conception complète du cursus diplômant Data Analyst et Data Scientist.",
+                exp_t11_b2: "Management de l'équipe des formateurs Data.",
+                exp_t12_title: "Conférencier spécialisé sur l'IA",
+                exp_t12_meta: "France Digitale (Avr. 2020 - Mai 2020)",
+                exp_t12_b1: "Learning Hours : Fondamentaux sur l'IA et Initiation à l'informatique quantique.",
+                exp_t13_title: "Formateur Python",
+                exp_t13_meta: "École IPSSI (Déc. 2018)",
+                exp_eng_header: "Ingénierie, Data Science et Développement (2013 - Nov. 2026)",
+                exp_e0_title: "Forward Deployed Engineer, Data Scientist et Développeur Full-Stack (Freelance)",
+                exp_e0_meta: "Missions Conseil et Produit (Déc. 2017 - Nov. 2026)",
+                exp_e0_b1: "Déploiement de solutions IA, pipelines Data, automatisations n8n et applications web et mobiles sur mesure pour grands comptes et PME (dont American Express).",
+                exp_e1_title: "Data Scientist et Développeur Full-Stack",
+                exp_e1_meta: "WIZARD INTERACT DOM (Mars 2020 - Août 2023)",
+                exp_e1_b1: "Stack : Vue.js, Python (Django) et modélisation prédictive.",
+                exp_e2_title: "Directeur technique (CTO)",
+                exp_e2_meta: "Dioka (Janv. 2020 - Avr. 2020)",
+                exp_e2_b1: "Management d'équipe technique et Lead Développeur (ReactJS, NodeJS, MySQL).",
+                exp_e3_title: "Développeur Full-Stack JS Agile",
+                exp_e3_meta: "Capgemini (Sept. 2016 - Nov. 2017)",
+                exp_e3_b1: "Application web de Data visualisation (D3.js, NodeJS).",
+                exp_e3_b2: "Développement sur la stack MEAN (MongoDB, ExpressJS, AngularJS, NodeJS).",
+                exp_e4_title: "Chef de Projet Junior Java et J2EE",
+                exp_e4_meta: "Trimane (Janv. 2015 - Déc. 2015)",
+                exp_e5_title: "Data Analyst",
+                exp_e5_meta: "Geodis (Janv. 2013 - Juil. 2014)",
+                exp_e5_b1: "Data cleaning de bases comptables (TAAO via ACL) et paramétrage ERP.",
+                sec_skills: "Compétences Clés",
+                skill_ai: "Data Science et IA",
+                skill_web: "Web, API et Automatisation",
+                skill_bigdata: "Big Data et Bases de données",
+                skill_viz: "Datavisualisation et Cloud",
+                sec_edu: "Formation",
+                edu1_title: "Master's degree Data Scientist | Machine Learning Engineer",
+                edu2_title: "Bachelor's degree Data Analyst | Statistics",
+                edu3_title: "Expert en Ingénierie du Logiciel (Bac+4)",
+                edu4_title: "Développeur informatique (Bac+3)",
+                edu6_title: "Baccalauréat Scientifique",
+                sec_lang_int: "Langues et Intérêts",
+                sub_languages: "Langues",
+                lang_fr: "<strong>Français</strong><span class='text-slate-500'>Langue natale</span>",
+                lang_en: "<strong>Anglais</strong><span class='text-slate-500'>Professionnel complet</span>",
+                lang_ln: "<strong>Lingala</strong><span class='text-slate-500'>Bilingue</span>",
+                lang_es: "<strong>Espagnol</strong><span class='text-slate-500'>Notions</span>",
+                sub_interests: "Centres d’intérêts",
+                interests_list: "Philosophie, Psychologie, Art oratoire, Création pédagogique"
+            },
+            en: {
+                page_title: "Patrick Wampé — Forward Deployed Engineer, Data and AI Expert, Full-Stack Developer",
+                nav_pdf: "Download PDF",
+                nav_print: "Print",
+                hero_subtitle: "Forward Deployed Engineer | Data and AI Expert | Full-Stack Developer",
+                hero_tagline: "Building and shipping production AI and Full-Stack applications, CTO advisory, and higher education teaching in Data Science, software engineering, and Artificial Intelligence.",
+                badge_open_work: "Available for AI Consulting, Full-Stack Missions and Academic Teaching",
+                phone_uae_label: "UAE:",
+                stat_exp: "Experience in Tech, Data and AI",
+                stat_trained: "Students and pros trained",
+                stat_cto: "Software and SaaS architecture",
+                stat_author: "Machine and Deep Learning Author",
+                sec_profile: "Profile",
+                profile_intro: "<strong>Forward Deployed Engineer, Data and AI Expert, and Full-Stack Developer</strong> with over 10 years of experience, I operate at the intersection of product engineering, artificial intelligence, and technical education:",
+                pillar1_tag: "01 · Product Engineering",
+                pillar1_title: "Forward Deployed Engineer and Full-Stack",
+                pillar1_desc: "Rapid design, integration, and deployment of business software, web platforms, and production AI solutions.",
+                pillar2_tag: "02 · Advisory and AI",
+                pillar2_title: "CTO, Data Scientist and AI Consultant",
+                pillar2_desc: "Technical leadership, software architecture, Machine Learning modeling, autonomous AI agents, and automation pipelines.",
+                pillar3_tag: "03 · Education",
+                pillar3_title: "Instructor, Speaker and Author",
+                pillar3_desc: "Teaching in engineering and business schools, corporate AI workshops, technical books (Éditions ENI), and Synapse Learners.",
+                profile_outro: "This blend of hands-on engineering and pedagogical rigor allows me to bridge deep theoretical mastery with production-grade execution.",
+                sec_current: "Current Roles",
+                kovalli_tag: "Technical Leadership and Software Engineering · France",
+                kovalli_role: "Chief Technology Officer (CTO) — Kovalli",
+                kovalli_dates: "March 2026 - Present · France (Remote)",
+                kovalli_desc: "Leading software architecture, product engineering, and technical operations for Kovalli in France:",
+                kovalli_b1: "<strong>Software and Tool Creation</strong>: end-to-end Full-Stack design and development of core business software and internal tools.",
+                kovalli_b2: "<strong>Advisory and Architecture</strong>: technical strategy, AI integration, and scalable system architecture.",
+                kovalli_b3: "<strong>Continuous Improvement</strong>: performance optimization, reliability engineering, and feature evolution.",
+                kovalli_b4: "<strong>Technical Supervision</strong>: overseeing engineering workflows, code reviews, and delivery standards.",
+                synapse_role: "Founder — Synapse Learners",
+                synapse_dates: "November 2024 - Present",
+                synapse_visit: "synapselearners.com →",
+                synapse_quote: "“Perseverance is you, guidance is us.”",
+                synapse_desc: "Learning and mentorship platform built to train job-ready Tech, Data, and AI professionals, providing turnkey interactive curricula for schools, universities, and companies:",
+                synapse_b1: "<strong>V.E.L.M. Method</strong>: See, Listen, Read, and Do across 37 interactive courses and 19 career tracks.",
+                synapse_b2: "<strong>Zero-Setup Labs</strong>: browser-based coding environments and hands-on portfolio projects.",
+                synapse_b3: "<strong>Schools and Enterprise</strong>: cohort tracking dashboards, hands-on AI workshops, and mentorship.",
+                synapse_b4: "<strong>Tech and AI Media</strong>: educational content across YouTube, Instagram, TikTok, and LinkedIn.",
+                sec_publications: "Publications, Courses and Talks",
+                book_badge: "Published Book · Éditions ENI",
+                book_title: "Machine Learning and Deep Learning — From Foundations to Advanced Algorithm Design",
+                book_meta: "IT Resources Series · Examples in Python and JavaScript · Éditions ENI",
+                book_desc: "Reference technical book covering mathematical foundations, data preparation, supervised and unsupervised Machine Learning algorithms, and Deep Learning architectures implemented in Python and JavaScript.",
+                oc_tag: "Official OpenClassrooms Courses",
+                oc_c1: "Debug a Python Project",
+                oc_c2: "Get Started with the Django Framework",
+                oc_c3: "Go Further with the Django Framework",
+                oc_sub: "Designed accredited projects for the Python Application Developer track and authored the Data Science curriculum at L'École Française.",
+                talks_tag: "Talks and Media Appearances",
+                talk_1: "<strong>Data Analysis in 3 Minutes</strong> — Wild Code School",
+                talk_2: "<strong>Book Presentation: Machine Learning and Deep Learning</strong> — Éditions ENI",
+                talk_3: "<strong>Software Development and Data Mentor</strong> — OpenClassrooms",
+                talk_4: "<strong>WebTech Institute Visit and Talk</strong> — Développeur Libre",
+                talk_5: "<strong>Learning Hours: AI Fundamentals and Quantum Computing</strong> — France Digitale",
+                sec_exp: "Professional Experience",
+                exp_teach_header: "Teaching and Higher Education Expertise (2018 - Nov. 2026)",
+                exp_t1_title: "Professor of AI for Cybersecurity",
+                exp_t1_meta: "EFREI - Engineering School of Digital Technologies (Jul. 2024 - Nov. 2026)",
+                exp_t1_b1: "Taught Master's students in Cybersecurity and AI, Cybersecurity and Management, and Bachelor programs.",
+                exp_t2_title: "Data Science and AI Instructor",
+                exp_t2_meta: "Wild Code School (Jun. 2023 - Nov. 2026)",
+                exp_t3_title: "Mentor and Course and Project Author",
+                exp_t3_meta: "OpenClassrooms (Oct. 2018 - Nov. 2026)",
+                exp_t3_b1: "Authored courses: <em>Debug a Python Project</em>, <em>Get Started with the Django Framework</em>, <em>Go Further with the Django Framework</em>.",
+                exp_t3_b2: "Individual mentorship and jury assessments across Data Analyst, Data Scientist, and Python Developer programs.",
+                exp_t4_title: "Software Development and AI Instructor",
+                exp_t4_meta: "Simplon.co / Microsoft AI School (Mar. 2022 - Feb. 2025)",
+                exp_t5_title: "Curriculum Author",
+                exp_t5_meta: "L'École Française (Jul. 2021 - Nov. 2024)",
+                exp_t6_title: "Data Science and AI Instructor",
+                exp_t6_meta: "Social Builder (May 2022 - Sept. 2024)",
+                exp_t7_title: "Professor of AI (English) — “AI for Business”",
+                exp_t7_meta: "emlyon business school (Sept. 2022 - Mar. 2023)",
+                exp_t8_title: "Head of Computer Science Track",
+                exp_t8_meta: "WebTech Institute (Dec. 2018 - Jul. 2022)",
+                exp_t9_title: "Computer Science Lecturer (Web, Data, AI)",
+                exp_t9_meta: "Webforce3 (2021 - Jul. 2022)",
+                exp_t10_title: "Professor of AI (English) — “Vision and Image Processing”",
+                exp_t10_meta: "EPITA (Oct. 2020 - May 2021)",
+                exp_t11_title: "Data Science Coordinator and Lead Instructor",
+                exp_t11_meta: "Wild Code School (Aug. 2018 - Jun. 2020)",
+                exp_t11_b1: "Instructional engineering: designed the accredited Data Analyst and Data Scientist curriculum from scratch.",
+                exp_t11_b2: "Managed the team of Data Science instructors.",
+                exp_t12_title: "Guest Speaker on Artificial Intelligence",
+                exp_t12_meta: "France Digitale (Apr. 2020 - May 2020)",
+                exp_t12_b1: "Learning Hours: Fundamentals of AI and Introduction to Quantum Computing.",
+                exp_t13_title: "Python Instructor",
+                exp_t13_meta: "IPSSI School (Dec. 2018)",
+                exp_eng_header: "Engineering, Data Science and Development (2013 - Nov. 2026)",
+                exp_e0_title: "Forward Deployed Engineer, Data Scientist and Full-Stack Developer (Freelance)",
+                exp_e0_meta: "Consulting and Product Engineering (Dec. 2017 - Nov. 2026)",
+                exp_e0_b1: "Deployed AI solutions, Data pipelines, n8n workflow automations, and custom web and mobile apps for enterprises and SMEs (including American Express).",
+                exp_e1_title: "Data Scientist and Full-Stack Developer",
+                exp_e1_meta: "WIZARD INTERACT DOM (Mar. 2020 - Aug. 2023)",
+                exp_e1_b1: "Stack: Vue.js, Python (Django), and predictive modeling.",
+                exp_e2_title: "Chief Technology Officer (CTO)",
+                exp_e2_meta: "Dioka (Jan. 2020 - Apr. 2020)",
+                exp_e2_b1: "Technical team management and Lead Developer (ReactJS, NodeJS, MySQL).",
+                exp_e3_title: "Agile Full-Stack JS Developer",
+                exp_e3_meta: "Capgemini (Sept. 2016 - Nov. 2017)",
+                exp_e3_b1: "Data visualization web application (D3.js, NodeJS).",
+                exp_e3_b2: "Full-stack development on MEAN stack (MongoDB, ExpressJS, AngularJS, NodeJS).",
+                exp_e4_title: "Junior Java and J2EE Project Manager",
+                exp_e4_meta: "Trimane (Jan. 2015 - Dec. 2015)",
+                exp_e5_title: "Data Analyst",
+                exp_e5_meta: "Geodis (Jan. 2013 - Jul. 2014)",
+                exp_e5_b1: "Accounting database cleansing (CAAT via ACL) and ERP configuration.",
+                sec_skills: "Core Skills",
+                skill_ai: "Data Science and AI",
+                skill_web: "Web, APIs and Automation",
+                skill_bigdata: "Big Data and Databases",
+                skill_viz: "Data Visualization and Cloud",
+                sec_edu: "Education",
+                edu1_title: "Master's degree Data Scientist | Machine Learning Engineer",
+                edu2_title: "Bachelor's degree Data Analyst | Statistics",
+                edu3_title: "Software Engineering Expert (Master's level / Bac+4)",
+                edu4_title: "Software Developer (Bachelor's level / Bac+3)",
+                edu6_title: "Scientific Baccalaureate (High School Diploma)",
+                sec_lang_int: "Languages and Interests",
+                sub_languages: "Languages",
+                lang_fr: "<strong>French</strong><span class='text-slate-500'>Native</span>",
+                lang_en: "<strong>English</strong><span class='text-slate-500'>Full professional</span>",
+                lang_ln: "<strong>Lingala</strong><span class='text-slate-500'>Bilingual</span>",
+                lang_es: "<strong>Spanish</strong><span class='text-slate-500'>Basic</span>",
+                sub_interests: "Interests",
+                interests_list: "Philosophy, Psychology, Public Speaking, Instructional Design"
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const dict = translations[lang] || translations.fr;
+            document.documentElement.lang = lang;
+            document.title = dict.page_title;
+
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            const btnFr = document.getElementById('btn-fr');
+            const btnEn = document.getElementById('btn-en');
+            if (lang === 'fr') {
+                btnFr.className = "px-2.5 py-1 rounded-md text-xs font-bold transition-all bg-synapse-700 text-white shadow-xs cursor-pointer";
+                btnEn.className = "px-2.5 py-1 rounded-md text-xs font-bold transition-all text-slate-600 hover:text-slate-900 cursor-pointer";
+            } else {
+                btnEn.className = "px-2.5 py-1 rounded-md text-xs font-bold transition-all bg-synapse-700 text-white shadow-xs cursor-pointer";
+                btnFr.className = "px-2.5 py-1 rounded-md text-xs font-bold transition-all text-slate-600 hover:text-slate-900 cursor-pointer";
+            }
+        }
+    </script>
+</body>
+</html>
