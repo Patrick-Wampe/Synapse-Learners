@@ -1,0 +1,14 @@
+id_magasin,nom,ville,region
+10,Nova Arras,Arras,Nord
+11,Nova Amiens,Amiens,Nord
+12,Nova Lille Gare,Lille,Nord
+12,Nova Lille Centre,Lille,Nord
+13,Nova Valenciennes,Valenciennes,Nord
+14,Nova Dunkerque,Dunkerque,Nord
+20,Nova Marseille,Marseille,Sud
+21,Nova Nice,Nice,Sud
+22,Nova Toulon,Toulon,Sud
+23,Nova Montpellier,Montpellier,Sud
+30,Nova Strasbourg,Strasbourg,Est
+31,Nova Metz,Metz,Est
+32,Nova Nancy,Nancy,Est
